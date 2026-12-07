@@ -1,28 +1,10 @@
-
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <title>SeaBears</title>
-</head>
-<body style="background:#0D1B2A;color:white;text-align:center;padding-top:100px;">
-    <h1>🐻 SeaBears 🏴‍☠️</h1>
-    <p>GitHub Pages funktioniert!</p>
-</body>
-</html>
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>SeaBears | Atlas Piraten Clan</title>
-
-<link rel="icon" href="data:image/svg+xml,
-%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E
-%3Ccircle cx='50' cy='50' r='48' fill='%230d1b2a' stroke='%23d4af37' stroke-width='4'/%3E
-%3Ctext x='50' y='65' font-size='52' text-anchor='middle'%3E🐻%3C/text%3E
-%3C/svg%3E">
+<title>SeaBears | Atlas PvP Company</title>
 
 <style>
 
@@ -38,48 +20,57 @@ scroll-behavior:smooth;
 
 body{
 font-family:Segoe UI,sans-serif;
-background:#0d1b2a;
+background:#050505;
 color:white;
+overflow-x:hidden;
 }
 
 header{
 position:fixed;
 top:0;
 width:100%;
-background:rgba(13,27,42,.95);
+background:rgba(0,0,0,.85);
 backdrop-filter:blur(10px);
-border-bottom:2px solid #d4af37;
+border-bottom:2px solid #8b0000;
 z-index:1000;
 }
 
 nav{
 max-width:1400px;
 margin:auto;
+padding:15px 25px;
 display:flex;
 justify-content:space-between;
 align-items:center;
-padding:15px;
 }
 
 .logo{
 display:flex;
 align-items:center;
-gap:10px;
+gap:15px;
 font-size:28px;
 font-weight:bold;
 color:#d4af37;
 }
 
+.logo img{
+width:55px;
+height:55px;
+object-fit:cover;
+border-radius:50%;
+}
+
 nav ul{
 display:flex;
 list-style:none;
-gap:20px;
+gap:25px;
 }
 
 nav a{
-text-decoration:none;
 color:white;
-font-weight:600;
+text-decoration:none;
+font-weight:bold;
+transition:.3s;
 }
 
 nav a:hover{
@@ -92,39 +83,83 @@ display:flex;
 justify-content:center;
 align-items:center;
 text-align:center;
-padding:20px;
+
 background:
-linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),
-url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80");
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.85)),
+url("Banner.png");
+
 background-size:cover;
 background-position:center;
+position:relative;
+overflow:hidden;
+}
+
+.hero-content{
+position:relative;
+z-index:5;
+}
+
+.hero-logo{
+width:200px;
+margin-bottom:20px;
+animation:floatLogo 4s ease-in-out infinite;
+}
+
+@keyframes floatLogo{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-15px);
+}
 }
 
 .hero h1{
 font-size:5rem;
 color:#d4af37;
-margin-bottom:20px;
+
+text-shadow:
+0 0 10px #d4af37,
+0 0 30px red;
+
+animation:glow 4s infinite;
+}
+
+@keyframes glow{
+0%,100%{
+text-shadow:0 0 15px #d4af37;
+}
+50%{
+text-shadow:
+0 0 40px red,
+0 0 60px red;
+}
 }
 
 .hero p{
-font-size:1.4rem;
-max-width:700px;
-margin:auto;
+font-size:1.3rem;
+max-width:900px;
+margin:20px auto;
+line-height:1.8;
 }
 
 .btn{
 display:inline-block;
-margin-top:30px;
+margin-top:25px;
 padding:15px 35px;
-background:#d4af37;
-color:black;
+background:#8b0000;
+border:2px solid #d4af37;
+color:white;
 text-decoration:none;
-border-radius:8px;
+border-radius:10px;
 font-weight:bold;
+transition:.3s;
 }
 
 .btn:hover{
-background:#f4c94c;
+background:#d4af37;
+color:black;
+transform:scale(1.05);
 }
 
 section{
@@ -150,47 +185,78 @@ gap:25px;
 }
 
 .card{
-background:#14213d;
+background:#111;
 padding:25px;
-border-radius:12px;
-border:1px solid #d4af37;
+border-radius:15px;
+border:1px solid #8b0000;
+transition:.3s;
 }
 
-.card h3{
-margin-bottom:15px;
-color:#d4af37;
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 25px rgba(255,0,0,.5);
 }
 
 .gallery{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-gap:20px;
+gap:25px;
 }
 
 .gallery img{
 width:100%;
-height:250px;
+height:280px;
 object-fit:cover;
-border-radius:12px;
-border:2px solid #d4af37;
+border-radius:15px;
+border:2px solid #8b0000;
+transition:.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.03);
 }
 
 footer{
-background:#08131f;
+background:#080808;
 text-align:center;
 padding:40px;
-border-top:2px solid #d4af37;
+border-top:2px solid #8b0000;
 }
 
 footer h3{
 color:#d4af37;
-margin-bottom:10px;
+animation:flicker .15s infinite alternate;
+}
+
+@keyframes flicker{
+from{
+text-shadow:0 0 10px red;
+}
+to{
+text-shadow:
+0 0 25px red,
+0 0 40px red;
+}
+}
+
+#particles{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+opacity:.6;
 }
 
 @media(max-width:768px){
 
 .hero h1{
 font-size:3rem;
+}
+
+.hero-logo{
+width:130px;
 }
 
 nav{
@@ -209,39 +275,44 @@ justify-content:center;
 
 <body>
 
-<header>
+<canvas id="particles"></canvas>
 
+<header>
 <nav>
 
 <div class="logo">
-🐻 SeaBears
+<img src="Bärenkopf logo.png">
+<span>SeaBears</span>
 </div>
 
 <ul>
 <li><a href="#about">Über Uns</a></li>
 <li><a href="#fleet">Flotte</a></li>
-<li><a href="#crew">Crew</a></li>
 <li><a href="#gallery">Galerie</a></li>
 <li><a href="#discord">Discord</a></li>
 </ul>
 
 </nav>
-
 </header>
 
 <section class="hero">
 
-<div>
+<div class="hero-content">
+
+<img src="Bärenkopf logo.png" class="hero-logo">
 
 <h1>SeaBears</h1>
 
 <p>
-Wo SeaBears segeln, versinken Legenden.
-Atlas • PvP • Abenteuer • Seeschlachten
+Kein Hafen ist sicher.<br>
+Kein Meer gehört euch.<br>
+Die SeaBears kommen mit Feuer, Stahl und schwarzem Segel.
 </p>
 
-<a class="btn" href="#discord">
-⚓ Crew beitreten
+<a class="btn"
+href="https://discord.gg/AZZte98Qh"
+target="_blank">
+⚓ Discord beitreten
 </a>
 
 </div>
@@ -249,19 +320,19 @@ Atlas • PvP • Abenteuer • Seeschlachten
 </section>
 
 <section id="about">
-
 <div class="container">
 
 <h2>Über Uns</h2>
 
-<p style="text-align:center;font-size:1.2rem;line-height:1.8;">
-Die SeaBears sind ein Atlas-Clan mit Leidenschaft für große Schiffe,
-epische Seeschlachten, Handel, Entdeckungen und Teamplay.
-Gemeinsam beherrschen wir die Meere und schaffen legendäre Abenteuer.
+<p style="text-align:center;font-size:1.2rem;line-height:2;">
+Die SeaBears sind eine Atlas PvP Company.
+Wir segeln mit mächtigen Kriegsschiffen,
+erobern Inseln,
+bauen Häfen
+und beherrschen die Meere.
 </p>
 
 </div>
-
 </section>
 
 <section id="fleet">
@@ -274,7 +345,7 @@ Gemeinsam beherrschen wir die Meere und schaffen legendäre Abenteuer.
 
 <div class="card">
 <h3>🚢 Alpha Bear</h3>
-<p>Flaggschiff der SeaBears.</p>
+<p>Flaggschiff unserer Company.</p>
 </div>
 
 <div class="card">
@@ -289,41 +360,7 @@ Gemeinsam beherrschen wir die Meere und schaffen legendäre Abenteuer.
 
 <div class="card">
 <h3>🌊 Storm Bear</h3>
-<p>Erkundungs- und Expeditionsschiff.</p>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="crew">
-
-<div class="container">
-
-<h2>Die Crew</h2>
-
-<div class="cards">
-
-<div class="card">
-<h3>👑 Alpha</h3>
-<p>Führt den Clan.</p>
-</div>
-
-<div class="card">
-<h3>⚓ Kapitäne</h3>
-<p>Kommandieren die Flotte.</p>
-</div>
-
-<div class="card">
-<h3>🧭 Offiziere</h3>
-<p>Planen Operationen.</p>
-</div>
-
-<div class="card">
-<h3>🐻 SeaBears</h3>
-<p>Die Stärke unseres Clans.</p>
+<p>Aufklärung und Expedition.</p>
 </div>
 
 </div>
@@ -339,13 +376,9 @@ Gemeinsam beherrschen wir die Meere und schaffen legendäre Abenteuer.
 <h2>Galerie</h2>
 
 <div class="gallery">
-
-<img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=80">
-
-<img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1200&q=80">
-
-<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80">
-
+<img src="Banner.png">
+<img src="Banner 2.png">
+<img src="Banner3.png">
 </div>
 
 </div>
@@ -359,11 +392,15 @@ Gemeinsam beherrschen wir die Meere und schaffen legendäre Abenteuer.
 <h2>Discord</h2>
 
 <p style="font-size:1.2rem;">
-Trete unserer Crew bei und segle mit den SeaBears über die Meere von Atlas.
+Trete unserer Crew bei und kämpfe an unserer Seite.
 </p>
 
-<a class="btn" href="#">
-🎮 Discord beitreten
+<br>
+
+<a class="btn"
+href="https://discord.gg/AZZte98Qh"
+target="_blank">
+🎮 Jetzt Beitreten
 </a>
 
 </div>
@@ -372,19 +409,4 @@ Trete unserer Crew bei und segle mit den SeaBears über die Meere von Atlas.
 
 <footer>
 
-<h3>🐻 SeaBears 🏴‍☠️</h3>
-
-<p>
-Atlas Clan • PvP • Handel • Abenteuer
-</p>
-
-<br>
-
-<p>
-© 2026 SeaBears
-</p>
-
-</footer>
-
-</body>
-</html>
+<h3>🐻 SeaBears
